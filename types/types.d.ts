@@ -87,9 +87,11 @@ export type QueryOptions<T> = {
 
 export type Concert = Tables<'concerts'> & {
   festival_root: { id: number; name: string } | null
-  location: Location
   bands: (Band & { item_index: number | null })[]
   bands_seen?: Tables<'j_bands_seen'>[]
+  location: Location
+  comments_count?: [{ count: number }] | null
+  memories_count?: [{ count: number }] | null
   creator?: { username: string } | null
 }
 

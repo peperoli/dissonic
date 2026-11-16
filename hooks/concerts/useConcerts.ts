@@ -60,7 +60,9 @@ async function fetchConcerts(options?: ConcertFetchOptions) {
       festival_root:festival_roots(id, name),
       bands:j_concert_bands(item_index, ...bands(*, genres(*))),
       bands_seen:j_bands_seen(*),
-      location:locations(*)`
+      location:locations(*),
+      comments_count:comments(count),
+      memories_count:memories(count)`
   )
 
   let query = applyFilters(dataQuery, options)

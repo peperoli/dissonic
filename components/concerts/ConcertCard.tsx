@@ -5,13 +5,13 @@ import { useSession } from '../../hooks/auth/useSession'
 import clsx from 'clsx'
 import { UserItem } from '../shared/UserItem'
 import { Fragment } from 'react'
-import { CalendarIcon } from 'lucide-react'
+import { CalendarIcon, ImagePlayIcon, MessageCircleIcon } from 'lucide-react'
 import { useSpotifyArtist } from '@/hooks/spotify/useSpotifyArtist'
 import Image from 'next/image'
 import Link from 'next/link'
-import { TruncatedList } from 'react-truncate-list'
 import { ConcertDate } from './ConcertDate'
 import { Temporal } from 'temporal-polyfill'
+import useMediaQuery from '@/hooks/helpers/useMediaQuery'
 
 export function ConcertCard({
   concert,
@@ -31,6 +31,7 @@ export function ConcertCard({
   const { data: spotifyArtist } = useSpotifyArtist(concert.bands[0]?.spotify_artist_id, {
     enabled: !concert.bands[0]?.spotify_artist_images,
   })
+  const isDesktop = useMediaQuery('(min-width: 768px)')
   const bandsSeen = concert.bands_seen?.filter(item => item?.user_id === session?.user.id)
   const picture =
     (concert.bands[0]?.spotify_artist_images as SpotifyArtist['images'])?.[
@@ -38,20 +39,21 @@ export function ConcertCard({
     ] || spotifyArtist?.images?.[orientation === 'horizontal' ? 2 : 1]
   const dateStart = Temporal.PlainDate.from(concert.date_start)
   const dateEnd = concert.date_end ? Temporal.PlainDate.from(concert.date_end) : null
+  const visibleFansCount = isDesktop && orientation === 'horizontal' ? 5 : 3
 
   return (
     <Link
       href={`/concerts/${concert.id}`}
       className={clsx(
         'group flex gap-2 rounded-2xl',
-        orientation === 'horizontal' ? 'flex-row p-4' : 'flex-col p-4',
+        orientation === 'horizontal' ? 'flex-row p-4' : 'flex-col p-3',
         nested ? 'bg-slate-750' : 'bg-slate-800'
       )}
     >
       <div
         className={clsx(
           'relative grid flex-none place-content-center rounded-lg bg-slate-700',
-          orientation === 'horizontal' ? 'size-22' : 'size-36'
+          orientation === 'horizontal' ? 'size-22' : 'size-[calc((100vw-7rem)/2)] max-w-48 max-h-48'
         )}
       >
         {picture ? (
@@ -66,7 +68,7 @@ export function ConcertCard({
           <CalendarIcon className="size-8 text-slate-300" />
         )}
       </div>
-      <div className="grid content-start">
+      <div className="grid w-full content-start">
         {concert.festival_root && (
           <p className="line-clamp-1 text-sm font-bold">
             <span className="justify-self-start rounded-md bg-white px-1 text-slate-850">
@@ -83,7 +85,7 @@ export function ConcertCard({
             </span>
           </p>
         )}
-        <p className={clsx('mb-0 truncate', orientation === 'horizontal' ? 'h2' : 'font-bold')}>
+        <p className={clsx('mb-0 truncate', orientation === 'horizontal' ? 'h2' : 'h3')}>
           {concert.bands?.map((band, index) => (
             <Fragment key={band.id}>
               {index !== 0 && <span className="text-slate-300"> &bull; </span>}
@@ -103,18 +105,34 @@ export function ConcertCard({
             {concert.location?.name}, {concert.location?.city}
           </p>
         )}
-        {!!fans?.length && (
-          <TruncatedList
-            renderTruncator={({ hiddenItemsCount }) => (
-              <span className="text-sm text-slate-300">+{hiddenItemsCount}</span>
-            )}
-            className="mt-1 flex w-full items-center gap-2"
-          >
-            {fans.map(item => (
-              <UserItem user={item} size="sm" usernameIsHidden key={item.id} />
-            ))}
-          </TruncatedList>
-        )}
+        <div className="flex w-full items-center gap-3">
+          {!!fans?.length && (
+            <div className="mr-auto flex items-center gap-1.5">
+              <ul className="mt-1 flex items-center -space-x-1">
+                {fans.slice(0, visibleFansCount).map(item => (
+                  <li key={item.id} className="rounded-full shadow-md">
+                    <UserItem user={item} size="sm" usernameIsHidden />
+                  </li>
+                ))}
+              </ul>
+              {fans.length > visibleFansCount && (
+                <span className="text-sm text-slate-300">{fans.length}</span>
+              )}
+            </div>
+          )}
+          {!!concert.comments_count?.[0].count && (
+            <div className="flex items-center gap-1.5 text-sm text-slate-300">
+              <MessageCircleIcon className="size-icon" />
+              <span>{concert.comments_count[0].count}</span>
+            </div>
+          )}
+          {orientation === 'horizontal' && !!concert.memories_count?.[0].count && (
+            <div className="flex items-center gap-1.5 text-sm text-slate-300">
+              <ImagePlayIcon className="size-icon" />
+              <span>{concert.memories_count[0].count}</span>
+            </div>
+          )}
+        </div>
       </div>
     </Link>
   )

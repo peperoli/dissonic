@@ -22,11 +22,12 @@ export function RecentConcerts({
   const [view, setView] = useState<'past' | 'future'>('past')
   const today = Temporal.Now.plainDateISO()
   const tomorrow = today.add({ days: 1 })
+  const [size, setSize] = useState(10)
   const { data: concerts } = useConcerts({
     placeholderData: { data: initialConcerts, count: null },
     dateRange: view === 'future' ? [tomorrow, null] : [null, today],
     sort: { sort_by: 'date_start', sort_asc: view === 'future' },
-    size: 10,
+    size,
   })
   const t = useTranslations('HomePage')
   const hasHover = useMediaQuery('(hover: hover)')
@@ -48,7 +49,7 @@ export function RecentConcerts({
         onValueChange={setView as (value: string) => void}
         className="mb-4"
       />
-      <Carousel hideControls={!hasHover}>
+      <Carousel hideControls={!hasHover} onScrollToEnd={() => setSize(prevSize => prevSize + 10)}>
         {concerts?.data.map(concert => (
           <ConcertCard
             key={concert.id}

@@ -15,7 +15,10 @@ export function parseCoordinates({
     longitude >= -180 &&
     longitude <= 180
   ) {
-    return { latitude, longitude }
+    return {
+      latitude: Math.round(latitude * 100_000) / 100_000,
+      longitude: Math.round(longitude * 100_000) / 100_000,
+    }
   }
 
   return null

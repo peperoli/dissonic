@@ -160,7 +160,8 @@
   },
   "Carousel": {
     "previousSlide": "Previous slide",
-    "nextSlide": "Next slide"
+    "nextSlide": "Next slide",
+    "loading": "Loading ..."
   },
   "ConcertsPage": {
     "concerts": "Concerts",
