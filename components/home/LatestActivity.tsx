@@ -11,15 +11,10 @@ async function fetchData() {
 
   const {
     data: { user },
-    error: userError,
   } = await supabase.auth.getUser()
 
-  if (userError) {
-    throw userError
-  }
-
   if (!user) {
-    return { activities: [] }
+    return { user: null, activities: [] }
   }
 
   const { data: friends, error: friendsError } = await supabase
@@ -47,12 +42,11 @@ async function fetchData() {
     throw activitiesError
   }
 
-  return { activities }
+  return { user, activities }
 }
 
 export async function LatestActivity() {
-  const { activities } = await fetchData()
-
+  const { user, activities } = await fetchData()
   const t = await getTranslations('HomePage')
 
   return (
@@ -64,15 +58,24 @@ export async function LatestActivity() {
         </div>
       </Link>
       <ul className="space-y-2">
-        {activities?.map(timeGroup => (
-          <ActivityGroup
-            key={timeGroup.created_at.toString()}
-            timeGroup={{
-              time: Temporal.PlainTime.from(timeGroup.created_at),
-              items: timeGroup.activities as ActivityItemT[],
-            }}
-          />
-        ))}
+        {user ? (
+          activities.map(timeGroup => (
+            <ActivityGroup
+              key={timeGroup.created_at.toString()}
+              timeGroup={{
+                time: Temporal.PlainTime.from(timeGroup.created_at),
+                items: timeGroup.activities as ActivityItemT[],
+              }}
+            />
+          ))
+        ) : (
+          <div>
+            <p className="mb-4 text-sm text-slate-300">{t('loginToSeeLatestActivity')}</p>
+            <Link href={`/login?redirect=/`} className="btn btn-secondary btn-small">
+              {t('login')}
+            </Link>
+          </div>
+        )}
       </ul>
     </section>
   )
