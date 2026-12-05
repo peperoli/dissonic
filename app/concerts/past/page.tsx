@@ -3,6 +3,16 @@ import { createClient } from '@/utils/supabase/server'
 import { ConcertsPage } from '@/components/concerts/ConcertsPage'
 import { Temporal } from 'temporal-polyfill'
 import { getUserIdsForView } from '@/lib/getUserIdsForView'
+import { Metadata } from 'next'
+import { getTranslations } from 'next-intl/server'
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations('ConcertsPage')
+
+  return {
+    title: `${t('pastConcerts')} • Dissonic`,
+  }
+}
 
 async function fetchData({ userView }: { userView: string }) {
   const supabase = await createClient()

@@ -166,6 +166,8 @@
     "nextSlide": "Next slide"
   },
   "ConcertsPage": {
+    "pastConcerts": "Concerts until today",
+    "futureConcerts": "Future concerts",
     "concerts": "Concerts",
     "addConcert": "Add concert",
     "nEntries": "{count} entries",

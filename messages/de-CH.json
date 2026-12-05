@@ -166,6 +166,8 @@
     "nextSlide": "Nächste Folie"
   },
   "ConcertsPage": {
+    "pastConcerts": "Konzerte bis heute",
+    "futureConcerts": "Zukünftige Konzerte",
     "concerts": "Konzerte",
     "addConcert": "Konzerte hinzufügen",
     "nEntries": "{count} Einträge",
