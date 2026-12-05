@@ -20,6 +20,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import { saveLastQueryState } from '@/actions/preferences'
 import { useSearchBands } from '@/hooks/bands/useSearchBands'
 import { AlgoliaIndex } from '@/lib/algolia'
+import { BandsAndCoNav } from '../layout/BandsAndCoNav'
 
 export function BandsPage() {
   const perPage = 25
@@ -68,7 +69,7 @@ export function BandsPage() {
   }, [JSON.stringify(queryStates)])
 
   return (
-    <main className="container-fluid">
+    <main className="container-fluid max-md:pt-0">
       <div className="sr-only flex justify-between md:not-sr-only md:mb-6">
         <h1 className="mb-0">{t('bands')}</h1>
         <Button
@@ -79,6 +80,7 @@ export function BandsPage() {
           className="hidden md:block"
         />
       </div>
+      <BandsAndCoNav className="md:hidden" />
       <Table>
         <div className="scrollbar-hidden -mx-4 flex gap-2 overflow-x-auto px-4 md:grid md:grid-cols-3 md:gap-4 md:overflow-visible">
           <SearchField

@@ -18,7 +18,7 @@ export function ConcertsNav() {
   }
 
   return (
-    <nav className="flex bg-slate-850 px-4 md:px-0 md:w-fit md:mb-4">
+    <nav className="flex bg-slate-850 md:w-fit md:mb-4">
       <NavItem link="/concerts/past" name={t('past')} onClick={() => handleClick('past')} />
       <NavItem link="/concerts/future" name={t('future')} onClick={() => handleClick('future')} />
     </nav>

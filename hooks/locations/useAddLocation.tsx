@@ -6,8 +6,11 @@ import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { addLocationRecord } from '@/actions/algolia'
 import { LocationFields } from '@/components/locations/Form'
+import { parseCoordinates } from '@/lib/parseCoordinates'
 
 const addLocation = async (formData: LocationFields) => {
+  const coordinates = parseCoordinates(formData)
+
   const { data: newLocation, error } = await supabase
     .from('locations')
     .insert({
@@ -18,14 +21,8 @@ const addLocation = async (formData: LocationFields) => {
       country_iso2: formData.country.id,
       alt_names: formData.alt_names,
       website: formData.website,
-      latitude:
-        typeof formData.latitude === 'number'
-          ? Math.round(formData.latitude * 100_000) / 100_000
-          : null,
-      longitude:
-        typeof formData.longitude === 'number'
-          ? Math.round(formData.longitude * 100_000) / 100_000
-          : null,
+      latitude: coordinates?.latitude,
+      longitude: coordinates?.longitude,
     })
     .select('*')
     .single()

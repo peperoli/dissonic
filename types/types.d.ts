@@ -14,7 +14,7 @@ export type ConcertFetchOptions = {
   festivalRoots?: number[] | null
   userView?: string
   userId?: string
-  sort?: { sort_by: 'date_start' | 'bands_count'; sort_asc: boolean }
+  sort?: { sort_by: 'date_start' | 'bands_count' | 'created_at'; sort_asc: boolean }
   size?: number
   bandsSize?: number
 }
@@ -24,6 +24,7 @@ export type BandFetchOptions = {
   countries?: string[] | null
   genres?: number[] | null
   search?: string
+  sort?: { sort_by: 'created_at'; sort_asc: boolean }
   size?: number
   page?: number
 }
@@ -46,6 +47,7 @@ export type LocationFetchOptions = {
   ids?: number[] | null
   search?: string
   countries?: string[] | null
+  sort?: { sort_by: 'created_at'; sort_asc: boolean }
   size?: number
   page?: number
 }
@@ -85,10 +87,12 @@ export type QueryOptions<T> = {
 
 export type Concert = Tables<'concerts'> & {
   festival_root: { id: number; name: string } | null
-  location: Location
   bands: (Band & { item_index: number | null })[]
   bands_seen?: Tables<'j_bands_seen'>[]
-  creator?: { username: string } | null
+  location: Location
+  comments_count?: [{ count: number }] | null
+  memories_count?: [{ count: number }] | null
+  creator?: Tables<'profiles'> | null
 }
 
 export type AddConcert = TablesInsert<'concerts'> & {
@@ -123,7 +127,7 @@ export type EditReaction = TablesUpdate<'reactions'>
 export type Band = Tables<'bands'> & {
   genres: Genre[]
   concerts?: Tables<'concerts'>[] | null
-  creator?: { username: string } | null
+  creator?: Tables<'profiles'> | null
 }
 
 export type AddBand = TablesInsert<'bands'> & {
@@ -142,7 +146,7 @@ export type BandSeen = Tables<'j_bands_seen'> & {
 export type Genre = Tables<'genres'>
 
 export type Location = Tables<'locations'> & {
-  creator?: { username: string } | null
+  creator?: Tables<'profiles'> | null
 }
 
 export type AddLocation = TablesInsert<'locations'>

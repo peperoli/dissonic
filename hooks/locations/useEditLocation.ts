@@ -5,9 +5,11 @@ import toast from 'react-hot-toast'
 import { useTranslations } from 'next-intl'
 import { editLocationRecord } from '@/actions/algolia'
 import { LocationFields } from '@/components/locations/Form'
+import { parseCoordinates } from '@/lib/parseCoordinates'
 
 const editLocation = async (formData: LocationFields) => {
   const locationId = formData.id
+  const coordinates = parseCoordinates(formData)
 
   if (!locationId) {
     throw new Error('Location ID is required')
@@ -44,8 +46,8 @@ const editLocation = async (formData: LocationFields) => {
       country_iso2: formData.country.id,
       alt_names: formData.alt_names,
       website: formData.website,
-      latitude: formData.latitude,
-      longitude: formData.longitude,
+      latitude: coordinates?.latitude ?? null,
+      longitude: coordinates?.longitude ?? null,
       image: imagePath,
     })
     .eq('id', locationId)

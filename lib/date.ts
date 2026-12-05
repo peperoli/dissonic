@@ -2,13 +2,14 @@ import { Temporal, Intl } from 'temporal-polyfill'
 
 export function getMediumDate(
   date: string | Temporal.PlainDate | Temporal.Instant,
-  locale: globalThis.Intl.LocalesArgument
+  locale: globalThis.Intl.LocalesArgument,
+  options?: { omitYear?: boolean }
 ) {
   const formatter = new Intl.DateTimeFormat(locale, {
     weekday: 'short',
     day: 'numeric',
     month: 'short',
-    year: 'numeric',
+    year: options?.omitYear ? undefined : 'numeric',
   })
 
   if (typeof date === 'string') {
@@ -36,7 +37,7 @@ export function getYearMonth(
 
 export function getFullMonth(month: number, locale: globalThis.Intl.LocalesArgument) {
   const formatter = new Intl.DateTimeFormat(locale, { month: 'long' })
-  
+
   return formatter.format(Temporal.PlainDate.from({ year: 1970, month, day: 1 }))
 }
 

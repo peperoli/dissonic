@@ -22,8 +22,10 @@
     "login": "Anmelden"
   },
   "Navigation": {
+    "home": "Startseite",
     "concerts": "Konzerte",
     "bands": "Bands",
+    "bandsAndCo": "Bands & Co.",
     "locations": "Lokale",
     "activity": "Aktivität",
     "fans": "Fans"
@@ -145,6 +147,25 @@
     "future": "Zukünftige"
   },
   "HomePage": {
+    "home": "Startseite",
+    "recentConcerts": "Aktuelle Konzerte",
+    "showAll": "Mehr anzeigen",
+    "past": "Bis heute",
+    "future": "Zukünftige",
+    "latestActivity": "Neueste Aktivität",
+    "loginToSeeLatestActivity": "Melde dich an, um die neuesten Aktivitäten zu sehen.",
+    "login": "Anmelden",
+    "recentlyAdded": "Kürzlich hinzugefügt",
+    "concerts": "Konzerte",
+    "bands": "Bands",
+    "locations": "Lokale",
+    "added": "fügte hinzu:"
+  },
+  "Carousel": {
+    "previousSlide": "Vorherige Folie",
+    "nextSlide": "Nächste Folie"
+  },
+  "ConcertsPage": {
     "concerts": "Konzerte",
     "addConcert": "Konzerte hinzufügen",
     "nEntries": "{count} Einträge",
@@ -387,6 +408,10 @@
     "nEntries": "{count, plural, =1 {# Eintrag} other {# Einträge}}",
     "reset": "Zurücksetzen",
     "noEntriesFound": "Keine Einträge gefunden."
+  },
+  "BandsAndCoNav": {
+    "bands": "Bands",
+    "locations": "Lokale"
   },
   "CountryFilter": {
     "country": "Land"
