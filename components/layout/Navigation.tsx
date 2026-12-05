@@ -4,7 +4,6 @@ import clsx from 'clsx'
 import {
   ActivityIcon,
   CalendarIcon,
-  EllipsisVerticalIcon,
   GuitarIcon,
   HomeIcon,
   LucideIcon,
@@ -14,7 +13,6 @@ import {
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Popover } from '../shared/Popover'
 
 const NavItem = ({
   link,
@@ -45,7 +43,12 @@ const NavItem = ({
       )}
     >
       <Icon className="size-icon" />
-      <span className={clsx('text-xs md:text-base md:font-bold', isCurrent && 'font-bold')}>
+      <span
+        className={clsx(
+          'whitespace-nowrap text-xs md:text-base md:font-bold',
+          isCurrent && 'font-bold'
+        )}
+      >
         {label}
       </span>
       {isCurrent && (
@@ -69,6 +72,13 @@ export function Navigation() {
       />
       <NavItem link="/bands" label={t('bands')} Icon={GuitarIcon} className="max-md:hidden" />
       <NavItem
+        link="/bands"
+        matchingPaths={['/locations']}
+        label={t('bandsAndCo')}
+        Icon={GuitarIcon}
+        className="md:hidden"
+      />
+      <NavItem
         link="/locations"
         label={t('locations')}
         Icon={MapPinIcon}
@@ -76,16 +86,6 @@ export function Navigation() {
       />
       <NavItem link="/activity" label={t('activity')} Icon={ActivityIcon} />
       <NavItem link="/users" label={t('fans')} Icon={UsersIcon} />
-      <Popover.Root>
-        <Popover.Trigger className="relative flex flex-1 flex-col items-center gap-1 rounded-lg p-3 text-slate-300 md:hidden">
-          <EllipsisVerticalIcon className="size-icon" />
-          <span className="text-xs md:text-base md:font-bold">{t('more')}</span>
-        </Popover.Trigger>
-        <Popover.Content className="z-30 mt-2 rounded-lg bg-slate-850 p-2 text-white shadow-xl">
-          <NavItem link="/bands" label={t('bands')} Icon={GuitarIcon} />
-          <NavItem link="/locations" label={t('locations')} Icon={MapPinIcon} />
-        </Popover.Content>
-      </Popover.Root>
     </nav>
   )
 }

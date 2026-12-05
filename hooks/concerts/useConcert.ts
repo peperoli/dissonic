@@ -18,7 +18,7 @@ const fetchConcert = async (
       location:locations(*),
       bands:j_concert_bands(*, ...bands(*, genres(*))),
       bands_seen:j_bands_seen(*),
-      creator:profiles!concerts_creator_id_fkey(username)`
+      creator:profiles!concerts_creator_id_fkey(*)`
     )
     .eq('id', concertId)
 

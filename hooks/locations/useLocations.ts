@@ -14,7 +14,10 @@ async function fetchLocations(options?: FetchOptions): Promise<ExtendedRes<Locat
     .eq('is_archived', false)
     .order('name')
 
-  let dataQuery = supabase.from('locations').select('*').eq('is_archived', false)
+  let dataQuery = supabase
+    .from('locations')
+    .select('*, creator:profiles!locations_creator_id_fkey(*)')
+    .eq('is_archived', false)
 
   if (options?.ids && options.ids.length > 0) {
     countQuery = countQuery.in('id', options.ids)

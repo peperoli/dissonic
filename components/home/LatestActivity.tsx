@@ -50,7 +50,7 @@ export async function LatestActivity() {
   const t = await getTranslations('HomePage')
 
   return (
-    <section className="mt-8">
+    <section className="mt-6 md:mt-8">
       <Link href="/activity" className="mb-3 flex items-center justify-between gap-4">
         <h2 className="mb-0">{t('latestActivity')}</h2>
         <div aria-label={t('showAll')} className="btn btn-icon btn-small btn-tertiary">

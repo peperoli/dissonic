@@ -61,6 +61,7 @@ async function fetchConcerts(options?: ConcertFetchOptions) {
       bands:j_concert_bands(item_index, ...bands(*, genres(*))),
       bands_seen:j_bands_seen(*),
       location:locations(*),
+      creator:profiles!concerts_creator_id_fkey(*),
       comments_count:comments(count),
       memories_count:memories(count)`
   )

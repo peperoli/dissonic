@@ -14,6 +14,7 @@ import { parseAsArrayOf, parseAsString, parseAsStringLiteral, useQueryState } fr
 import { LocationsMap } from './LocationsMap'
 import { SegmentedControl } from '../controls/SegmentedControl'
 import { LocationsTable } from './LocationsTable'
+import { BandsAndCoNav } from '../layout/BandsAndCoNav'
 
 export function LocationsPage() {
   const views = ['map', 'list'] as const
@@ -42,7 +43,7 @@ export function LocationsPage() {
   const t = useTranslations('LocationsPage')
 
   return (
-    <main className="container-fluid">
+    <main className="container-fluid max-md:pt-0">
       <div className="sr-only flex justify-between md:not-sr-only md:mb-6">
         <h1 className="mb-0">{t('locations')}</h1>
         <Button
@@ -55,6 +56,7 @@ export function LocationsPage() {
           className="hidden md:block"
         />
       </div>
+      <BandsAndCoNav className="md:hidden" />
       <SegmentedControl
         options={[
           { label: t('list'), value: 'list', icon: ListIcon },
@@ -62,7 +64,7 @@ export function LocationsPage() {
         ]}
         value={view}
         onValueChange={setView as (value: string) => void}
-        className="mb-6"
+        className="my-4"
       />
       {view === 'map' ? (
         <LocationsMap locations={locations} />

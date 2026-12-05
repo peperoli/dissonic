@@ -25,10 +25,10 @@
     "home": "Startseite",
     "concerts": "Konzerte",
     "bands": "Bands",
+    "bandsAndCo": "Bands & Co.",
     "locations": "Lokale",
     "activity": "Aktivität",
-    "fans": "Fans",
-    "more": "Mehr"
+    "fans": "Fans"
   },
   "SearchForm": {
     "all": "Alle",
@@ -158,7 +158,8 @@
     "recentlyAdded": "Kürzlich hinzugefügt",
     "concerts": "Konzerte",
     "bands": "Bands",
-    "locations": "Lokale"
+    "locations": "Lokale",
+    "added": "fügte hinzu:"
   },
   "Carousel": {
     "previousSlide": "Vorherige Folie",
@@ -407,6 +408,10 @@
     "nEntries": "{count, plural, =1 {# Eintrag} other {# Einträge}}",
     "reset": "Zurücksetzen",
     "noEntriesFound": "Keine Einträge gefunden."
+  },
+  "BandsAndCoNav": {
+    "bands": "Bands",
+    "locations": "Lokale"
   },
   "CountryFilter": {
     "country": "Land"

@@ -64,7 +64,10 @@ const fetchBands = async (
     .filter(band => band !== null)
     .map(band => band.id)
 
-  let query = supabase.from('bands').select('*, genres(*)').in('id', filteredBandIds)
+  let query = supabase
+    .from('bands')
+    .select('*, genres(*), creator:profiles!bands_creator_id_fkey(*)')
+    .in('id', filteredBandIds)
 
   if (options?.sort) {
     query = query

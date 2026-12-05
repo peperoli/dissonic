@@ -71,7 +71,7 @@ async function fetchData(params: { id: string }) {
     .select(
       `*,
       genres(*),
-      creator:profiles!bands_creator_id_fkey(username)`
+      creator:profiles!bands_creator_id_fkey(*)`
     )
     .eq('id', bandId)
     .single()

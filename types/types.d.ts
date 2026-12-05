@@ -92,7 +92,7 @@ export type Concert = Tables<'concerts'> & {
   location: Location
   comments_count?: [{ count: number }] | null
   memories_count?: [{ count: number }] | null
-  creator?: { username: string } | null
+  creator?: Tables<'profiles'> | null
 }
 
 export type AddConcert = TablesInsert<'concerts'> & {
@@ -127,7 +127,7 @@ export type EditReaction = TablesUpdate<'reactions'>
 export type Band = Tables<'bands'> & {
   genres: Genre[]
   concerts?: Tables<'concerts'>[] | null
-  creator?: { username: string } | null
+  creator?: Tables<'profiles'> | null
 }
 
 export type AddBand = TablesInsert<'bands'> & {
@@ -146,7 +146,7 @@ export type BandSeen = Tables<'j_bands_seen'> & {
 export type Genre = Tables<'genres'>
 
 export type Location = Tables<'locations'> & {
-  creator?: { username: string } | null
+  creator?: Tables<'profiles'> | null
 }
 
 export type AddLocation = TablesInsert<'locations'>
