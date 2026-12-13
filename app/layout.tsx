@@ -15,11 +15,12 @@ import resolveConfig from 'tailwindcss/resolveConfig'
 import { content, theme } from '../tailwind.config'
 import { AlertCircleIcon, CheckCircleIcon } from 'lucide-react'
 import { DialogPolyfillLoader } from '@/components/helpers/DialogPolyfillLoader'
+import { NuqsAdapter } from 'nuqs/adapters/next/app'
 
 // @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
 // Remove this opt-out after verifying the segment passes validation without it.
 // See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
-export const instant = false;
+export const instant = false
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('RootLayout')
@@ -75,6 +76,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <body className="flex min-h-screen flex-col bg-slate-850 text-white">
         <QueryProvider>
           <NextIntlClientProvider messages={messages}>
+            <NuqsAdapter>
               <NavBar />
               <div className="md:flex">
                 <Navigation />
@@ -84,22 +86,23 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
               <Suspense>
                 <ModalProvider />
               </Suspense>
-            <Toaster
-              toastOptions={{
-                style: {
-                  background: fullConfig.theme.colors.slate['900'],
-                  color: fullConfig.theme.colors.white,
-                },
-                success: {
-                  icon: <CheckCircleIcon className="size-icon flex-none text-venom" />,
-                  duration: 5000,
-                },
-                error: {
-                  icon: <AlertCircleIcon className="size-icon flex-none text-red" />,
-                  duration: 10000,
-                },
-              }}
-            />
+              <Toaster
+                toastOptions={{
+                  style: {
+                    background: fullConfig.theme.colors.slate['900'],
+                    color: fullConfig.theme.colors.white,
+                  },
+                  success: {
+                    icon: <CheckCircleIcon className="size-icon flex-none text-venom" />,
+                    duration: 5000,
+                  },
+                  error: {
+                    icon: <AlertCircleIcon className="size-icon flex-none text-red" />,
+                    duration: 10000,
+                  },
+                }}
+              />
+            </NuqsAdapter>
           </NextIntlClientProvider>
         </QueryProvider>
         {process.env.NODE_ENV === 'production' && <Analytics />}
