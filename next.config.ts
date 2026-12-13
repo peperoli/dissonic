@@ -17,6 +17,7 @@ const withNextIntl = createNextIntlPlugin()
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  cacheComponents: true,
   images: {
     remotePatterns: [
       { protocol: 'https', hostname: 'i.scdn.co' },

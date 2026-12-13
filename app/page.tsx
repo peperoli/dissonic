@@ -5,6 +5,11 @@ import { Temporal } from 'temporal-polyfill'
 import { RecentlyAdded } from '@/components/home/RecentlyAdded'
 import { LatestActivity } from '@/components/home/LatestActivity'
 
+// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
+// Remove this opt-out after verifying the segment passes validation without it.
+// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+export const instant = false;
+
 async function fetchData() {
   const supabase = await createClient()
   const today = Temporal.Now.plainDateISO()

@@ -51,3 +51,5 @@ public/workbox-*.js
 # Misc
 .tool-versions
 certificates
+# next-agents-md
+.next-docs/
