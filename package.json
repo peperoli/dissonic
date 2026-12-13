@@ -11,8 +11,6 @@
   },
   "dependencies": {
     "@algolia/client-search": "^5.55.0",
-    "@aws-sdk/client-s3": "^3.835.0",
-    "@aws-sdk/s3-request-presigner": "^3.835.0",
     "@ffmpeg/ffmpeg": "patch:@ffmpeg/ffmpeg@npm%3A0.12.15#~/.yarn/patches/@ffmpeg-ffmpeg-npm-0.12.15-ef17f09f1b.patch",
     "@ffmpeg/util": "^0.12.2",
     "@floating-ui/react-dom": "^2.1.8",
