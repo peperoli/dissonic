@@ -2,11 +2,6 @@ import { ActivityList } from '@/components/activity/ActivityList'
 import { Database, Tables } from '@/types/supabase'
 import { createClient } from '@/utils/supabase/server'
 
-// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
-// Remove this opt-out after verifying the segment passes validation without it.
-// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
-export const instant = false;
-
 export type ActivityItemT = Database['public']['Views']['activities']['Row'] & {
   user: Tables<'profiles'>
   created_at: string

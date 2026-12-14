@@ -10,11 +10,6 @@ import { Metadata, ResolvingMetadata } from 'next'
 import { fetchSpotifyToken } from '@/hooks/spotify/useSpotifyToken'
 import { fetchSpotifyArtist } from '@/hooks/spotify/useSpotifyArtist'
 
-// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
-// Remove this opt-out after verifying the segment passes validation without it.
-// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
-export const instant = false;
-
 export async function generateMetadata(
   props: { params: Promise<{ id: string }> },
   parent: ResolvingMetadata

@@ -1,21 +1,14 @@
 import { StatusBanner } from '@/components/forms/StatusBanner'
 import { LogInIcon } from 'lucide-react'
 import Link from 'next/link'
-
-// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
-// Remove this opt-out after verifying the segment passes validation without it.
-// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
-export const instant = false;
+import { Suspense } from 'react'
 
 type SearchParams = Promise<{ [key: string]: string | string[] | undefined }>
 
-export default async function CallbackError(props: { searchParams: SearchParams }) {
+async function ErrorDetails(props: { searchParams: SearchParams }) {
   const searchParams = await props.searchParams
   return (
-    <div className="container">
-      <blockquote className="text-slate-300">
-        «The answer is just no» ~ <cite>Fleshgod Apocalypse</cite>
-      </blockquote>
+    <>
       <h1>Authentication error: {searchParams.error}</h1>
       {typeof searchParams.error_description === 'string' && (
         <StatusBanner statusType="error" message={searchParams.error_description} />
@@ -25,6 +18,19 @@ export default async function CallbackError(props: { searchParams: SearchParams 
         <LogInIcon className="size-icon" />
         Go to login
       </Link>
-    </div>
+    </>
+  )
+}
+
+export default function CallbackError(props: { searchParams: SearchParams }) {
+  return (
+    <main className="container">
+      <blockquote className="text-slate-300">
+        «The answer is just no» ~ <cite>Fleshgod Apocalypse</cite>
+      </blockquote>
+      <Suspense fallback={<div className="my-4 h-10 w-64 animate-pulse rounded bg-slate-700" />}>
+        <ErrorDetails searchParams={props.searchParams} />
+      </Suspense>
+    </main>
   )
 }

@@ -15,12 +15,14 @@ import { ArrowRightIcon } from 'lucide-react'
 export function RecentConcerts({
   concerts: initialConcerts,
   profiles,
+  today: todayString,
 }: {
   concerts: Concert[]
   profiles: Profile[]
+  today: string
 }) {
   const [view, setView] = useState<'past' | 'future'>('past')
-  const today = Temporal.Now.plainDateISO()
+  const today = Temporal.PlainDate.from(todayString)
   const tomorrow = today.add({ days: 1 })
   const [size, setSize] = useState(10)
   const { data: concerts } = useConcerts({

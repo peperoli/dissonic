@@ -4,14 +4,13 @@ import { getTranslations } from 'next-intl/server'
 import { Temporal } from 'temporal-polyfill'
 import { RecentlyAdded } from '@/components/home/RecentlyAdded'
 import { LatestActivity } from '@/components/home/LatestActivity'
-
-// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
-// Remove this opt-out after verifying the segment passes validation without it.
-// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
-export const instant = false;
+import { Suspense } from 'react'
+import { io } from 'next/cache'
+import { ConcertCardSkeleton } from '@/components/shared/skeleton'
 
 async function fetchData() {
   const supabase = await createClient()
+  await io()
   const today = Temporal.Now.plainDateISO()
 
   const { data: concerts, error: concertsError } = await supabase
@@ -62,19 +61,69 @@ async function fetchData() {
     throw recentlyAddedConcertsError
   }
 
-  return { concerts, profiles, recentlyAddedConcerts }
+  return {
+    concerts,
+    profiles,
+    recentlyAddedConcerts,
+    today: today.toString(),
+  }
+}
+
+async function HomeData() {
+  const { concerts, profiles, recentlyAddedConcerts, today } = await fetchData()
+
+  return (
+    <>
+      <RecentConcerts concerts={concerts} profiles={profiles} today={today} />
+      <RecentlyAdded concerts={recentlyAddedConcerts} />
+    </>
+  )
+}
+
+function HomeDataFallback() {
+  return (
+    <>
+      <section>
+        <div className="mb-4 h-6 w-48 animate-pulse rounded bg-slate-700" />
+        <div className="flex gap-3 overflow-hidden">
+          {Array.from({ length: 5 }, (_, index) => (
+            <ConcertCardSkeleton key={index} orientation="vertical" />
+          ))}
+        </div>
+      </section>
+      <section className="mt-6 md:mt-8">
+        <div className="mb-4 h-6 w-40 animate-pulse rounded bg-slate-700" />
+        <div className="grid gap-2">
+          {Array.from({ length: 3 }, (_, index) => (
+            <ConcertCardSkeleton key={index} />
+          ))}
+        </div>
+      </section>
+    </>
+  )
+}
+
+function LatestActivityFallback() {
+  return (
+    <section className="mt-6 md:mt-8">
+      <div className="mb-4 h-6 w-44 animate-pulse rounded bg-slate-700" />
+      <ConcertCardSkeleton />
+    </section>
+  )
 }
 
 export default async function HomePage() {
-  const { concerts, profiles, recentlyAddedConcerts } = await fetchData()
   const t = await getTranslations('HomePage')
 
   return (
     <main className="container">
       <h1 className="sr-only">{t('home')}</h1>
-      <RecentConcerts concerts={concerts} profiles={profiles} />
-      <LatestActivity />
-      <RecentlyAdded concerts={recentlyAddedConcerts} />
+      <Suspense fallback={<HomeDataFallback />}>
+        <HomeData />
+      </Suspense>
+      <Suspense fallback={<LatestActivityFallback />}>
+        <LatestActivity />
+      </Suspense>
     </main>
   )
 }

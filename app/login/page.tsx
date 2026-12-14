@@ -2,11 +2,6 @@ import { Suspense } from 'react'
 import LoginPage from '../../components/auth/LoginPage'
 import { getTranslations } from 'next-intl/server'
 
-// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
-// Remove this opt-out after verifying the segment passes validation without it.
-// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
-export const instant = false;
-
 export async function generateMetadata() {
   const t = await getTranslations('LoginPage')
 
@@ -17,7 +12,14 @@ export async function generateMetadata() {
 
 export default async function Page() {
   return (
-    <Suspense>
+    <Suspense
+      fallback={
+        <main className="container-sm">
+          <div className="mb-6 h-8 w-64 animate-pulse rounded bg-slate-700" />
+          <div className="h-72 animate-pulse rounded-lg bg-slate-800" />
+        </main>
+      }
+    >
       <LoginPage />
     </Suspense>
   )

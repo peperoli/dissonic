@@ -18,11 +18,16 @@ const withNextIntl = createNextIntlPlugin()
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   cacheComponents: true,
+  partialPrefetching: true,
   images: {
     remotePatterns: [
+      // Spotify
       { protocol: 'https', hostname: 'i.scdn.co' },
+      // Supabase
       { protocol: 'https', hostname: 'saehmgtoacwmofqbbaff.supabase.co' },
+      // Dissonic
       { protocol: 'https', hostname: 'dissonic.ch' },
+      // Bunny Storage
       { protocol: 'https', hostname: 'concert-memories.b-cdn.net' },
       { protocol: 'https', hostname: 'vz-335be0a4-28b.b-cdn.net' },
     ],
