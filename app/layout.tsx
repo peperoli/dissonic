@@ -28,18 +28,9 @@ export async function generateMetadata(): Promise<Metadata> {
     description: t('description'),
     metadataBase: new URL('https://dissonic.ch'),
     applicationName: 'Dissonic',
-    manifest: '/manifest.json',
     appleWebApp: {
       title: 'Dissonic',
       statusBarStyle: 'default',
-    },
-    icons: {
-      icon: [
-        { url: '/favicon/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
-        { url: '/favicon/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
-      ],
-      apple: '/favicon/apple-touch-icon.png',
-      other: [{ rel: 'mask-icon', url: '/favicon/safari-pinned-tab.svg', color: '#1f282e' }],
     },
     openGraph: {
       images: [{ url: '/og.jpg' }],
