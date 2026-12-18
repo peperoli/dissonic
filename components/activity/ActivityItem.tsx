@@ -226,7 +226,7 @@ const ReactionItem = ({ activityItem }: { activityItem: ActivityItemT }) => {
               {user.username}
             </Link>
           ),
-          reactionType: content ? reactionIcons[content] : null,
+          reactionType: content ? reactionIcons[content] : '<Unknown Reaction>',
           commenter: () => (
             <Link href={`/users/${receiver?.username}`} className="text-white hover:underline">
               {receiver?.username}

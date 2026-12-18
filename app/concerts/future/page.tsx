@@ -3,6 +3,7 @@ import { ConcertsPage } from '@/components/concerts/ConcertsPage'
 import { Temporal } from 'temporal-polyfill'
 import { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
+import { io } from 'next/cache'
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('ConcertsPage')
@@ -14,6 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 async function fetchData() {
   const supabase = await createClient()
+  await io()
   const tomorrow = Temporal.Now.plainDateISO().add({ days: 1 })
 
   const {

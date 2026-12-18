@@ -12,7 +12,14 @@ export async function generateMetadata() {
 
 export default async function Page() {
   return (
-    <Suspense>
+    <Suspense
+      fallback={
+        <main className="container-sm">
+          <div className="mb-6 h-8 w-64 animate-pulse rounded bg-slate-700" />
+          <div className="h-72 animate-pulse rounded-lg bg-slate-800" />
+        </main>
+      }
+    >
       <LoginPage />
     </Suspense>
   )

@@ -7,6 +7,9 @@ import { EmailForm } from '@/components/settings/EmailForm'
 import { getTranslations } from 'next-intl/server'
 import { OAuthSettings } from '@/components/settings/OAuthSettings'
 
+// Preserve the auth redirect before any part of this page is streamed.
+export const instant = false
+
 export async function generateMetadata() {
   const t = await getTranslations('SettingsPage')
 

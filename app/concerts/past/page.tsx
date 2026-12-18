@@ -5,6 +5,7 @@ import { Temporal } from 'temporal-polyfill'
 import { getUserIdsForView } from '@/lib/getUserIdsForView'
 import { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
+import { io } from 'next/cache'
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('ConcertsPage')
@@ -16,6 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 async function fetchData({ userView }: { userView: string }) {
   const supabase = await createClient()
+  await io()
   const today = Temporal.Now.plainDateISO()
 
   const {

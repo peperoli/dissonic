@@ -11,6 +11,9 @@ import { getLocale, getTranslations } from 'next-intl/server'
 import { Temporal } from 'temporal-polyfill'
 import { redirect } from 'next/navigation'
 
+// Preserve the auth redirect before any part of this page is streamed.
+export const instant = false
+
 async function fetchData({ searchParams }: { searchParams: ContributionFetchOptions }) {
   const supabase = await createClient()
 
