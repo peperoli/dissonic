@@ -17,6 +17,7 @@ import { AlertCircleIcon, CheckCircleIcon } from 'lucide-react'
 import { DialogPolyfillLoader } from '@/components/helpers/DialogPolyfillLoader'
 import { NuqsAdapter } from 'nuqs/adapters/next/app'
 import { LocaleDocumentLanguage } from '@/components/layout/LocaleDocumentLanguage'
+import { ServiceWorkerRegistration } from '@/components/helpers/ServiceWorkerRegistration'
 
 const localeScript =
   "(function(){try{var m=document.cookie.match(/(?:^|; )locale=([^;]*)/);var l=m?decodeURIComponent(m[1]).slice(0,2):'';if(l!=='en'&&l!=='de'){l=(navigator.languages||[]).map(function(v){return v.slice(0,2)}).find(function(v){return v==='en'||v==='de'})||'en'}document.documentElement.lang=l+'-CH'}catch(e){}})()"
@@ -121,9 +122,12 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${albertSans.variable} ${firaCode.variable}`}
     >
       <head>
+        {/* Dynamic metadata streams after the initial head, which browsers may miss for installation. */}
+        <link rel="manifest" href="/manifest.json" />
         <script dangerouslySetInnerHTML={{ __html: localeScript }} />
       </head>
       <body className="flex min-h-screen flex-col bg-slate-850 text-white">
+        <ServiceWorkerRegistration />
         <Suspense fallback={<LocaleLoadingFallback />}>
           <LocalizedApplication>
             {process.env.NODE_ENV === 'production' && <Analytics />}

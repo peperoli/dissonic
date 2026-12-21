@@ -52,6 +52,11 @@
     "globalStats": "Globale Statistiken",
     "privacyPolicy": "Datenschutzerklärung"
   },
+  "InstallPrompt": {
+    "install": "App installieren",
+    "ios": "Tippe auf Teilen und dann auf Zum Home-Bildschirm.",
+    "other": "Öffne das Browsermenü und wähle App installieren oder Zum Home-Bildschirm."
+  },
   "LanguageSelect": {
     "language": "Sprache"
   },

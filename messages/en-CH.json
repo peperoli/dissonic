@@ -52,6 +52,11 @@
     "globalStats": "Global Stats",
     "privacyPolicy": "Privacy Policy"
   },
+  "InstallPrompt": {
+    "install": "Install app",
+    "ios": "Tap Share, then Add to Home Screen.",
+    "other": "Open your browser menu and select Install app or Add to Home Screen."
+  },
   "LanguageSelect": {
     "language": "Language"
   },
