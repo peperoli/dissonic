@@ -1,5 +1,20 @@
 import { getRequestConfig } from 'next-intl/server'
 import { cookies, headers } from 'next/headers'
+import { cacheLife } from 'next/cache'
+
+async function loadMessages(locale: string) {
+  'use cache'
+  cacheLife('max')
+
+  switch (locale) {
+    case 'de-CH':
+      return (await import('../messages/de-CH.json')).default
+    case 'en-CH':
+      return (await import('../messages/en-CH.json')).default
+    default:
+      throw new Error(`Unsupported locale: ${locale}`)
+  }
+}
 
 export default getRequestConfig(async () => {
   const headersList = await headers()
@@ -17,6 +32,6 @@ export default getRequestConfig(async () => {
 
   return {
     locale,
-    messages: (await import(`../messages/${locale}.json`)).default,
+    messages: await loadMessages(locale),
   }
 })

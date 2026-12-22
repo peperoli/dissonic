@@ -2,6 +2,7 @@ import { BUNNY_LIBRARY_ID } from '@/lib/bunnyHelpers'
 import { createClient } from '@/utils/supabase/server'
 import { type NextRequest, NextResponse } from 'next/server'
 import { createHash } from 'node:crypto'
+import { Temporal } from 'temporal-polyfill'
 
 interface CreateVideoResponse {
   guid: string
@@ -57,7 +58,7 @@ export async function POST(request: NextRequest) {
   const video = (await createResponse.json()) as CreateVideoResponse
 
   // Step 2: Generate TUS upload credentials
-  const expirationTime = Math.floor(Date.now() / 1000) + 86400 // 24 hours
+  const expirationTime = Math.floor(Temporal.Now.instant().epochMilliseconds / 1000) + 86400 // 24 hours
 
   const signature = createHash('sha256')
     .update(`${libraryId}${apiKey}${expirationTime}${video.guid}`)

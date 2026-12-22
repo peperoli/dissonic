@@ -14,12 +14,13 @@ function BandUserItem({ band, profile, count }: { band: Band; profile: Profile; 
   const { data: bandsSeen } = useBandsSeen({ userId: profile.id, bandId: band.id, bandsSize: 5 })
   const t = useTranslations('BandCommunity')
   const concerts = bandsSeen?.map(item => item.concert).filter(concert => !!concert)
+  const concertsCount = concerts?.length ?? 0
 
   return (
     <Drawer
       trigger={
         <DrawerTrigger className="group/user-item text-left">
-          <UserItem user={profile} description={t('nConcerts', { count: concerts?.length })} />
+          <UserItem user={profile} description={t('nConcerts', { count: concertsCount })} />
         </DrawerTrigger>
       }
     >
@@ -27,8 +28,11 @@ function BandUserItem({ band, profile, count }: { band: Band; profile: Profile; 
         {t('uHasSeenNConcertsWithX', { username: profile.username, count, band: band.name })}
       </DrawerTitle>
       <div className="flex items-center justify-between border-b border-slate-700 pb-4">
-        <UserItem user={profile} description={t('nConcerts', { count: concerts?.length })} />
-        <Link href={`/users/${encodeURIComponent(profile.username)}`} className="btn btn-secondary btn-small">
+        <UserItem user={profile} description={t('nConcerts', { count: concertsCount })} />
+        <Link
+          href={`/users/${encodeURIComponent(profile.username)}`}
+          className="btn btn-secondary btn-small"
+        >
           {t('showProfile')}
         </Link>
       </div>

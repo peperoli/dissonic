@@ -7,7 +7,7 @@ import { createClient } from '@/utils/supabase/server'
 import { ResolvingMetadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
-import { ReactNode } from 'react'
+import { ReactNode, Suspense } from 'react'
 
 export async function generateMetadata(
   { params }: { params: Promise<{ username: string }> },
@@ -63,13 +63,7 @@ async function fetchData(username: string) {
   return { profile, user, friend }
 }
 
-export default async function ProfileLayout({
-  children,
-  params,
-}: Readonly<{
-  children: ReactNode
-  params: Promise<{ username: string }>
-}>) {
+async function ProfileSummary({ params }: { params: Promise<{ username: string }> }) {
   const { username } = await params
   const { profile, user, friend } = await fetchData(decodeURIComponent(username))
   const t = await getTranslations('ProfileLayout')
@@ -83,7 +77,7 @@ export default async function ProfileLayout({
   ]
 
   return (
-    <main className="container grid gap-4">
+    <>
       <Header profile={profile} user={user} friend={friend} />
       <Score profileId={profile.id} />
       <div className="mb-4 overflow-x-auto rounded-lg bg-slate-700 px-3">
@@ -93,7 +87,43 @@ export default async function ProfileLayout({
           ))}
         </nav>
       </div>
-      {children}
+    </>
+  )
+}
+
+function ProfileSummaryFallback() {
+  return (
+    <div aria-hidden="true" className="grid gap-4">
+      <div className="h-16 animate-pulse rounded-lg bg-slate-800" />
+      <div className="h-24 animate-pulse rounded-lg bg-slate-800" />
+      <div className="h-12 animate-pulse rounded-lg bg-slate-700" />
+    </div>
+  )
+}
+
+function ProfileContentFallback() {
+  return (
+    <div aria-hidden="true" className="grid gap-4 md:grid-cols-2">
+      {Array.from({ length: 4 }, (_, index) => (
+        <div key={index} className="h-48 animate-pulse rounded-lg bg-slate-800" />
+      ))}
+    </div>
+  )
+}
+
+export default function ProfileLayout({
+  children,
+  params,
+}: Readonly<{
+  children: ReactNode
+  params: Promise<{ username: string }>
+}>) {
+  return (
+    <main className="container grid gap-4">
+      <Suspense fallback={<ProfileSummaryFallback />}>
+        <ProfileSummary params={params} />
+      </Suspense>
+      <Suspense fallback={<ProfileContentFallback />}>{children}</Suspense>
       <SpeedDial />
     </main>
   )

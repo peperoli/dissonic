@@ -81,6 +81,7 @@ export function ConcertsPage({
     size,
     bandsSize: 5,
   })
+  const concertsCount = concerts?.count ?? 0
   const fanIds = Array.from(
     new Set(concerts?.data?.flatMap(item => item.bands_seen?.map(b => b.user_id) ?? []))
   )
@@ -156,7 +157,7 @@ export function ConcertsPage({
         </div>
         <div className="flex items-center gap-4">
           <div className="my-1.5 text-sm text-slate-300">
-            {t('nEntries', { count: concerts?.count })}
+            {t('nEntries', { count: concertsCount })}
           </div>
           {(selectedBands || selectedLocations || selectedYears || selectedFestivalRoots) && (
             <Button
@@ -230,7 +231,7 @@ export function ConcertsPage({
       )}
       <div className="mt-4 flex flex-col items-center gap-2">
         <p className="text-sm text-slate-300">
-          {t('nOfNEntries', { count: concerts?.data.length, total: concerts?.count })}
+          {t('nOfNEntries', { count: concerts?.data.length ?? 0, total: concertsCount })}
         </p>
         {concerts?.data.length !== concerts?.count && (
           <Button

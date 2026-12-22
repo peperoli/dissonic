@@ -4,9 +4,11 @@ import { getTranslations } from 'next-intl/server'
 import { Temporal } from 'temporal-polyfill'
 import { RecentlyAdded } from '@/components/home/RecentlyAdded'
 import { LatestActivity } from '@/components/home/LatestActivity'
+import { io } from 'next/cache'
 
 async function fetchData() {
   const supabase = await createClient()
+  await io()
   const today = Temporal.Now.plainDateISO()
 
   const { data: concerts, error: concertsError } = await supabase
@@ -57,17 +59,23 @@ async function fetchData() {
     throw recentlyAddedConcertsError
   }
 
-  return { concerts, profiles, recentlyAddedConcerts }
+  return {
+    concerts,
+    profiles,
+    recentlyAddedConcerts,
+    today: today.toString(),
+  }
 }
 
 export default async function HomePage() {
-  const { concerts, profiles, recentlyAddedConcerts } = await fetchData()
+  const { concerts, profiles, recentlyAddedConcerts, today } = await fetchData()
+
   const t = await getTranslations('HomePage')
 
   return (
     <main className="container">
       <h1 className="sr-only">{t('home')}</h1>
-      <RecentConcerts concerts={concerts} profiles={profiles} />
+      <RecentConcerts concerts={concerts} profiles={profiles} today={today} />
       <LatestActivity />
       <RecentlyAdded concerts={recentlyAddedConcerts} />
     </main>

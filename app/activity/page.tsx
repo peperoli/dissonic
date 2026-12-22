@@ -8,6 +8,9 @@ import { ActivityTypeFilter } from '@/components/activity/ActivityTypeFilter'
 import { ViewFilter } from '@/components/activity/ViewFilter'
 import { jwtDecode } from 'jwt-decode'
 
+// Preserve the auth redirect before any part of this page is streamed.
+export const instant = false
+
 export async function generateMetadata(): Promise<{ title: string }> {
   const t = await getTranslations('ActivityPage')
 

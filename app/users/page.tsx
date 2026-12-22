@@ -4,6 +4,7 @@ import { Database } from '@/types/supabase'
 import { createClient } from '@/utils/supabase/server'
 import { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
+import { Suspense } from 'react'
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('UsersPage')
@@ -45,7 +46,7 @@ async function fetchProfiles(options: SearchParams): Promise<ProfileStat[]> {
   return data
 }
 
-export default async function Page(props: { searchParams: Promise<SearchParams> }) {
+async function UsersContent(props: { searchParams: Promise<SearchParams> }) {
   const searchParams = await props.searchParams
   const profileStats = await fetchProfiles(searchParams)
   const t = await getTranslations('UsersPage')
@@ -63,5 +64,29 @@ export default async function Page(props: { searchParams: Promise<SearchParams> 
         ))}
       </div>
     </main>
+  )
+}
+
+function UsersFallback() {
+  return (
+    <main className="container">
+      <div className="mb-6 h-8 w-40 animate-pulse rounded bg-slate-700" />
+      <div className="grid grid-cols-3 gap-4 md:grid-cols-4">
+        {Array.from({ length: 12 }, (_, index) => (
+          <div
+            key={index}
+            className="h-32 animate-pulse rounded-lg bg-slate-800"
+          />
+        ))}
+      </div>
+    </main>
+  )
+}
+
+export default function Page(props: { searchParams: Promise<SearchParams> }) {
+  return (
+    <Suspense fallback={<UsersFallback />}>
+      <UsersContent searchParams={props.searchParams} />
+    </Suspense>
   )
 }
