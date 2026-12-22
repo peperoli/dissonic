@@ -9,6 +9,19 @@ export function ButtonSkeleton() {
   )
 }
 
+export function SegmentedControlSkeleton() {
+  return (
+    <div className="flex rounded-lg bg-slate-800 p-1 md:w-fit">
+      <div className="px-2 py-2 animate-pulse rounded-md bg-gradient-to-r from-blue/20 to-venom/20">
+        <div className="h-4 w-24 animate-pulse rounded-md bg-slate-300" />
+      </div>
+      <div className="px-2 py-2">
+        <div className="h-4 w-24 animate-pulse rounded-md bg-slate-500" />
+      </div>
+    </div>
+  )
+}
+
 export function ConcertCardSkeleton({
   ref,
   orientation = 'horizontal',
@@ -32,6 +45,18 @@ export function ConcertCardSkeleton({
       />
       <div className="grid content-start gap-1">
         <div className="h-5 w-full animate-pulse rounded-md bg-slate-700" />
+        <div className="h-4 w-2/3 animate-pulse rounded-md bg-slate-700" />
+      </div>
+    </div>
+  )
+}
+
+export function ActivityItemSkeleton() {
+  return (
+    <div className="flex items-center gap-4 rounded-2xl bg-slate-800 p-4">
+      <div className="size-12 flex-none animate-pulse rounded-full bg-slate-700" />
+      <div className="grid w-full content-start gap-1">
+        <div className="h-4 w-2/3 animate-pulse rounded-md bg-slate-700" />
         <div className="h-4 w-2/3 animate-pulse rounded-md bg-slate-700" />
       </div>
     </div>
